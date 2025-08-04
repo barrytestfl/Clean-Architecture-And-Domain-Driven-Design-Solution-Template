@@ -42,9 +42,15 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Add metrics middleware to track all requests
+app.UseMetricsMiddleware();
+
 //app.UseAuthorization();
 
 app.MapControllers();
+
+// Add health check endpoints
+app.UseHealthCheckEndpoints();
 
 app.UseExceptionHandler();
 
